@@ -1,0 +1,321 @@
+{
+  "mode": "synthetic_replay",
+  "documents": 6,
+  "after_grounding": {
+    "true_positives": 2,
+    "false_positives": 3,
+    "false_negatives": 0,
+    "precision": 0.4,
+    "recall": 1.0,
+    "f1": 0.5714285714285714
+  },
+  "after_review": {
+    "true_positives": 2,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "results": [
+    {
+      "case": "implemented-duration-cut",
+      "grounded_candidates": [
+        {
+          "excerpt": {
+            "text": "The central bank raised its policy rate. We expected borrowing costs to stay high through the next quarter. As a result, the fund sold longer-maturity bonds.",
+            "start": 56,
+            "end": 213
+          },
+          "event": {
+            "text": "The central bank raised its policy rate",
+            "start": 56,
+            "end": 95
+          },
+          "expectation": {
+            "text": "We expected borrowing costs to stay high through the next quarter",
+            "start": 97,
+            "end": 162
+          },
+          "action": {
+            "text": "the fund sold longer-maturity bonds",
+            "start": 177,
+            "end": 212
+          }
+        }
+      ],
+      "accepted": [
+        {
+          "excerpt": {
+            "text": "The central bank raised its policy rate. We expected borrowing costs to stay high through the next quarter. As a result, the fund sold longer-maturity bonds.",
+            "start": 56,
+            "end": 213
+          },
+          "event": {
+            "text": "The central bank raised its policy rate",
+            "start": 56,
+            "end": 95
+          },
+          "expectation": {
+            "text": "We expected borrowing costs to stay high through the next quarter",
+            "start": 97,
+            "end": 162
+          },
+          "action": {
+            "text": "the fund sold longer-maturity bonds",
+            "start": 177,
+            "end": 212
+          }
+        }
+      ],
+      "audit": [
+        {
+          "stage": "deduplication",
+          "reason": "Repeated evidence spans",
+          "window_start": 0
+        }
+      ]
+    },
+    {
+      "case": "linked-across-paragraphs",
+      "grounded_candidates": [
+        {
+          "excerpt": {
+            "text": "Wholesale power prices rose after a regional supply outage. We expected scarcity to persist into winter.\n\nTo manage that exposure, we reduced the fund's position in electricity-intensive manufacturers.",
+            "start": 0,
+            "end": 201
+          },
+          "event": {
+            "text": "Wholesale power prices rose after a regional supply outage",
+            "start": 0,
+            "end": 58
+          },
+          "expectation": {
+            "text": "We expected scarcity to persist into winter",
+            "start": 60,
+            "end": 103
+          },
+          "action": {
+            "text": "we reduced the fund's position in electricity-intensive manufacturers",
+            "start": 131,
+            "end": 200
+          }
+        }
+      ],
+      "accepted": [
+        {
+          "excerpt": {
+            "text": "Wholesale power prices rose after a regional supply outage. We expected scarcity to persist into winter.\n\nTo manage that exposure, we reduced the fund's position in electricity-intensive manufacturers.",
+            "start": 0,
+            "end": 201
+          },
+          "event": {
+            "text": "Wholesale power prices rose after a regional supply outage",
+            "start": 0,
+            "end": 58
+          },
+          "expectation": {
+            "text": "We expected scarcity to persist into winter",
+            "start": 60,
+            "end": 103
+          },
+          "action": {
+            "text": "we reduced the fund's position in electricity-intensive manufacturers",
+            "start": 131,
+            "end": 200
+          }
+        }
+      ],
+      "audit": []
+    },
+    {
+      "case": "planned-trade",
+      "grounded_candidates": [
+        {
+          "excerpt": {
+            "text": "Credit spreads widened in May. We expected the pressure to continue. We considered selling riskier bonds if liquidity deteriorated.",
+            "start": 0,
+            "end": 131
+          },
+          "event": {
+            "text": "Credit spreads widened in May",
+            "start": 0,
+            "end": 29
+          },
+          "expectation": {
+            "text": "We expected the pressure to continue",
+            "start": 31,
+            "end": 67
+          },
+          "action": {
+            "text": "We considered selling riskier bonds if liquidity deteriorated",
+            "start": 69,
+            "end": 130
+          }
+        }
+      ],
+      "accepted": [],
+      "audit": [
+        {
+          "stage": "review",
+          "evidence": {
+            "excerpt": {
+              "text": "Credit spreads widened in May. We expected the pressure to continue. We considered selling riskier bonds if liquidity deteriorated.",
+              "start": 0,
+              "end": 131
+            },
+            "event": {
+              "text": "Credit spreads widened in May",
+              "start": 0,
+              "end": 29
+            },
+            "expectation": {
+              "text": "We expected the pressure to continue",
+              "start": 31,
+              "end": 67
+            },
+            "action": {
+              "text": "We considered selling riskier bonds if liquidity deteriorated",
+              "start": 69,
+              "end": 130
+            }
+          },
+          "implemented_by_fund": false,
+          "same_context": true,
+          "supported_link": false,
+          "reason": "Considering the trade does not establish that a trade occurred."
+        }
+      ]
+    },
+    {
+      "case": "different-actor",
+      "grounded_candidates": [
+        {
+          "excerpt": {
+            "text": "Volatility increased after the policy announcement. We expected continued price swings. Several peer funds reduced their equity holdings.",
+            "start": 0,
+            "end": 137
+          },
+          "event": {
+            "text": "Volatility increased after the policy announcement",
+            "start": 0,
+            "end": 50
+          },
+          "expectation": {
+            "text": "We expected continued price swings",
+            "start": 52,
+            "end": 86
+          },
+          "action": {
+            "text": "Several peer funds reduced their equity holdings",
+            "start": 88,
+            "end": 136
+          }
+        }
+      ],
+      "accepted": [],
+      "audit": [
+        {
+          "stage": "review",
+          "evidence": {
+            "excerpt": {
+              "text": "Volatility increased after the policy announcement. We expected continued price swings. Several peer funds reduced their equity holdings.",
+              "start": 0,
+              "end": 137
+            },
+            "event": {
+              "text": "Volatility increased after the policy announcement",
+              "start": 0,
+              "end": 50
+            },
+            "expectation": {
+              "text": "We expected continued price swings",
+              "start": 52,
+              "end": 86
+            },
+            "action": {
+              "text": "Several peer funds reduced their equity holdings",
+              "start": 88,
+              "end": 136
+            }
+          },
+          "implemented_by_fund": false,
+          "same_context": false,
+          "supported_link": false,
+          "reason": "The only completed action is attributed to peer funds."
+        }
+      ]
+    },
+    {
+      "case": "cross-topic-mix",
+      "grounded_candidates": [
+        {
+          "excerpt": {
+            "text": "Crop yields fell after a dry summer. We expected food prices to rise.\n\nSeparately, the fund sold software shares during a scheduled rebalancing.",
+            "start": 0,
+            "end": 144
+          },
+          "event": {
+            "text": "Crop yields fell after a dry summer",
+            "start": 0,
+            "end": 35
+          },
+          "expectation": {
+            "text": "We expected food prices to rise",
+            "start": 37,
+            "end": 68
+          },
+          "action": {
+            "text": "the fund sold software shares during a scheduled rebalancing",
+            "start": 83,
+            "end": 143
+          }
+        }
+      ],
+      "accepted": [],
+      "audit": [
+        {
+          "stage": "review",
+          "evidence": {
+            "excerpt": {
+              "text": "Crop yields fell after a dry summer. We expected food prices to rise.\n\nSeparately, the fund sold software shares during a scheduled rebalancing.",
+              "start": 0,
+              "end": 144
+            },
+            "event": {
+              "text": "Crop yields fell after a dry summer",
+              "start": 0,
+              "end": 35
+            },
+            "expectation": {
+              "text": "We expected food prices to rise",
+              "start": 37,
+              "end": 68
+            },
+            "action": {
+              "text": "the fund sold software shares during a scheduled rebalancing",
+              "start": 83,
+              "end": 143
+            }
+          },
+          "implemented_by_fund": true,
+          "same_context": false,
+          "supported_link": false,
+          "reason": "The commentary describes a separate trade for scheduled rebalancing."
+        }
+      ]
+    },
+    {
+      "case": "fabricated-quote",
+      "grounded_candidates": [],
+      "accepted": [],
+      "audit": [
+        {
+          "stage": "grounding",
+          "reason": "Evidence is missing from the source or excerpt",
+          "window_start": 0
+        }
+      ]
+    }
+  ]
+}

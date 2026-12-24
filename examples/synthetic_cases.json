@@ -1,0 +1,76 @@
+[
+  {
+    "id": "implemented-duration-cut",
+    "text": "Harbor Lantern Fund | Synthetic shareholder commentary\n\nThe central bank raised its policy rate. We expected borrowing costs to stay high through the next quarter. As a result, the fund sold longer-maturity bonds.",
+    "expected": [
+      {"event": "The central bank raised its policy rate", "expectation": "We expected borrowing costs to stay high through the next quarter", "action": "the fund sold longer-maturity bonds"}
+    ],
+    "candidates": [
+      {
+        "candidate": {"excerpt": "The central bank raised its policy rate. We expected borrowing costs to stay high through the next quarter. As a result, the fund sold longer-maturity bonds.", "event": "The central bank raised its policy rate", "expectation": "We expected borrowing costs to stay high through the next quarter", "action": "the fund sold longer-maturity bonds"},
+        "review": {"implemented_by_fund": true, "same_context": true, "supported_link": true, "reason": "The fund sold the bonds in response to higher rates and a related outlook."}
+      },
+      {
+        "candidate": {"excerpt": "The central bank raised its policy rate. We expected borrowing costs to stay high through the next quarter. As a result, the fund sold longer-maturity bonds.", "event": "The central bank raised its policy rate", "expectation": "We expected borrowing costs to stay high through the next quarter", "action": "the fund sold longer-maturity bonds"},
+        "review": {"implemented_by_fund": true, "same_context": true, "supported_link": true, "reason": "Repeated candidate."}
+      }
+    ]
+  },
+  {
+    "id": "linked-across-paragraphs",
+    "text": "Wholesale power prices rose after a regional supply outage. We expected scarcity to persist into winter.\n\nTo manage that exposure, we reduced the fund's position in electricity-intensive manufacturers.",
+    "expected": [
+      {"event": "Wholesale power prices rose after a regional supply outage", "expectation": "We expected scarcity to persist into winter", "action": "we reduced the fund's position in electricity-intensive manufacturers"}
+    ],
+    "candidates": [
+      {
+        "candidate": {"excerpt": "Wholesale power prices rose after a regional supply outage. We expected scarcity to persist into winter.\n\nTo manage that exposure, we reduced the fund's position in electricity-intensive manufacturers.", "event": "Wholesale power prices rose after a regional supply outage", "expectation": "We expected scarcity to persist into winter", "action": "we reduced the fund's position in electricity-intensive manufacturers"},
+        "review": {"implemented_by_fund": true, "same_context": true, "supported_link": true, "reason": "The second paragraph explicitly refers to the exposure just described."}
+      }
+    ]
+  },
+  {
+    "id": "planned-trade",
+    "text": "Credit spreads widened in May. We expected the pressure to continue. We considered selling riskier bonds if liquidity deteriorated.",
+    "expected": [],
+    "candidates": [
+      {
+        "candidate": {"excerpt": "Credit spreads widened in May. We expected the pressure to continue. We considered selling riskier bonds if liquidity deteriorated.", "event": "Credit spreads widened in May", "expectation": "We expected the pressure to continue", "action": "We considered selling riskier bonds if liquidity deteriorated"},
+        "review": {"implemented_by_fund": false, "same_context": true, "supported_link": false, "reason": "Considering the trade does not establish that a trade occurred."}
+      }
+    ]
+  },
+  {
+    "id": "different-actor",
+    "text": "Volatility increased after the policy announcement. We expected continued price swings. Several peer funds reduced their equity holdings.",
+    "expected": [],
+    "candidates": [
+      {
+        "candidate": {"excerpt": "Volatility increased after the policy announcement. We expected continued price swings. Several peer funds reduced their equity holdings.", "event": "Volatility increased after the policy announcement", "expectation": "We expected continued price swings", "action": "Several peer funds reduced their equity holdings"},
+        "review": {"implemented_by_fund": false, "same_context": false, "supported_link": false, "reason": "The only completed action is attributed to peer funds."}
+      }
+    ]
+  },
+  {
+    "id": "cross-topic-mix",
+    "text": "Crop yields fell after a dry summer. We expected food prices to rise.\n\nSeparately, the fund sold software shares during a scheduled rebalancing.",
+    "expected": [],
+    "candidates": [
+      {
+        "candidate": {"excerpt": "Crop yields fell after a dry summer. We expected food prices to rise.\n\nSeparately, the fund sold software shares during a scheduled rebalancing.", "event": "Crop yields fell after a dry summer", "expectation": "We expected food prices to rise", "action": "the fund sold software shares during a scheduled rebalancing"},
+        "review": {"implemented_by_fund": true, "same_context": false, "supported_link": false, "reason": "The commentary describes a separate trade for scheduled rebalancing."}
+      }
+    ]
+  },
+  {
+    "id": "fabricated-quote",
+    "text": "Demand for municipal bonds weakened. We expected issuance to remain high. The fund monitored pricing.",
+    "expected": [],
+    "candidates": [
+      {
+        "candidate": {"excerpt": "Demand for municipal bonds weakened. We expected issuance to remain high. The fund monitored pricing.", "event": "Demand for municipal bonds weakened", "expectation": "We expected issuance to remain high", "action": "The fund cut its municipal bond holdings"},
+        "review": {"implemented_by_fund": true, "same_context": true, "supported_link": true, "reason": "This fixture should fail grounding before review."}
+      }
+    ]
+  }
+]

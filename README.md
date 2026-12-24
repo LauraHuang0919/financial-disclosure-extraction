@@ -1,13 +1,58 @@
-# Financial Disclosure Extraction
+# Financial Disclosure Extraction and Evaluation
 
 **Ruoran (Laura) Huang · Statistics PhD student, Texas A&M University**
 
-[View the one-page project brief](Project-Brief.pdf)
+[Read the one-page project brief](Project-Brief.pdf) · [View synthetic inputs and labels](examples/synthetic_cases.json) · [Inspect replay output](examples/replay-output.json)
 
-I built a Python pipeline to extract what a mutual fund did and why from shareholder commentary. It links a market event, the fund's expectation, and a completed portfolio action to the original text.
+A Python project that extracts evidence of portfolio decisions from mutual fund shareholder commentary. Each record links an external event, the fund team's expectation, and a completed portfolio action to verbatim source spans. The project takes plain-text commentary as input. For filing context, see [SEC Form N-CSR](https://www.sec.gov/submit-filings/forms-index/formn-csr).
 
-An LLM proposes structured records, and Python checks that each quoted span appears in the input. A second review checks whether the fund actually took the action and whether the commentary connects it to the event and outlook. This catches errors that a quote match alone can miss.
+## Try the demo
 
-## Validation
+From the repository root, run with Python 3.9 or newer:
 
-I replayed fixed candidate and review responses on six fictional disclosures with two labeled decisions. Source-span verification and deduplication left two correct records and three false positives. The replayed review removed all three false positives and retained the two correct records. These results describe the offline fixtures. Live model accuracy on real filings remains unmeasured.
+```sh
+python3 -m disclosure_extraction demo --summary
+python3 -m disclosure_extraction demo
+```
+
+The demo runs offline with the standard library. The full output includes accepted records, character offsets, and reasons for rejected candidates. Offsets are zero-based and end-exclusive in the decoded source text.
+
+In one synthetic example, the fund reports a policy rate increase, expects borrowing costs to stay high, and says it sold longer-maturity bonds in response. The output points to the exact text supporting each part of that record.
+
+## How it works
+
+1. **Propose candidates.** Read adjacent paragraphs together and extract a continuous excerpt with separate event, expectation, and action quotes.
+2. **Verify the evidence.** Check the quotes against the source, reject missing or overlapping spans, and remove duplicates that point to the same evidence.
+3. **Review the decision.** Check who took the action, whether it occurred, and whether the text connects it to the event and outlook.
+
+The synthetic examples include a conditional trade, an action by another fund, and unrelated details that appear in adjacent paragraphs. They also include a valid decision supported across a paragraph break. Exact quotation helps with auditing. The second pass addresses questions about meaning and can still make mistakes.
+
+## Run on your own text
+
+Install the optional OpenAI Python client and set `OPENAI_API_KEY` in your shell. Use a Responses API model that supports structured output. Supply a UTF-8 text file containing narrative paragraphs you are authorized to send to the provider.
+
+```sh
+python3 -m pip install openai
+python3 -m disclosure_extraction extract commentary.txt --model YOUR_MODEL > results.json
+```
+
+The live command sends the supplied text to the configured model for candidate extraction and review. Its output includes source excerpts. Review accepted records against the full filing before using them for analysis.
+
+## Evaluation
+
+The offline replay uses hand-authored candidate and review responses for six fictional documents containing two labeled decisions. It scores exact event, expectation, and action triples within each document.
+
+| Pipeline stage | True positives | False positives | False negatives |
+| --- | ---: | ---: | ---: |
+| After checking source spans and removing duplicates | 2 | 3 | 0 |
+| After replaying the semantic review | 2 | 0 | 0 |
+
+These counts verify how the pipeline handles known cases in the fixtures. Live model accuracy and performance on real filings remain unmeasured.
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+## Project materials
+
+This portfolio demo grew out of a finance research collaboration. The repository contains a standalone Python implementation, the extraction and review prompts, fictional inputs and labels, replay output, unit tests, and an original project brief. The replay runs on fixed responses, and every published example is synthetic.
