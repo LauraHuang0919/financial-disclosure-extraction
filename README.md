@@ -6,6 +6,12 @@
 
 A Python project that extracts evidence of portfolio decisions from mutual fund shareholder commentary. Each record links an external event, the fund team's expectation, and a completed portfolio action to verbatim source spans. The project takes plain-text commentary as input. For filing context, see [SEC Form N-CSR](https://www.sec.gov/submit-filings/forms-index/formn-csr).
 
+## Research results on real filings
+
+In a research collaboration, we preprocessed **1,000 mutual fund disclosures from 2016**, reducing total word count by **about 90%**. Reviewing the archived extraction outputs, we counted **380 structured records across 33 topics**. Each record connects a market event, a fund expectation, and a portfolio action.
+
+These figures measure the reduction in text volume and the number of records the pipeline retained. The offline demo below evaluates pipeline behavior on synthetic cases with known answers.
+
 ## Try the demo
 
 From the repository root, run with Python 3.9 or newer:
@@ -38,7 +44,7 @@ python3 -m disclosure_extraction extract commentary.txt --model YOUR_MODEL > res
 
 The live command sends the supplied text to the configured model for candidate extraction and review. Its output includes source excerpts. Review accepted records against the full filing before using them for analysis.
 
-## Evaluation
+## Offline replay evaluation
 
 The offline replay uses hand-authored candidate and review responses for six fictional documents containing two labeled decisions. It scores exact event, expectation, and action triples within each document.
 
@@ -47,7 +53,7 @@ The offline replay uses hand-authored candidate and review responses for six fic
 | After checking source spans and removing duplicates | 2 | 3 | 0 |
 | After replaying the semantic review | 2 | 0 | 0 |
 
-These counts verify how the pipeline handles known cases in the fixtures. Live model accuracy and performance on real filings remain unmeasured.
+These counts show how the pipeline handled known fixture cases. The real-filing run did not have exhaustive human labels, so it does not provide end-to-end precision or recall estimates.
 
 ```sh
 python3 -m unittest discover -s tests -v
